@@ -293,7 +293,7 @@ function ProcessTraceHit(Actor Other, Vector HitLocation, Vector HitNormal, Vect
 			X = vect(0, 0, 0);
 		else
 			X *= 2.5;
-		Other.TakeDamage(rndDam, PawnOwner, HitLocation, rndDam*500.0*X, MyDamageType);
+		WImp.TakeDamageX(Self, Other, rndDam, PawnOwner, HitLocation, rndDam*500.0*X, MyDamageType);
 	}
 
 	if (Pawn(Other) != None && Other != Owner && Pawn(Other).Health > 0)

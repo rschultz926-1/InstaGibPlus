@@ -21,7 +21,7 @@ function EnhancedHurtRadius(
 	optional bool bIsRazor2Alt
 ) {
 	local actor Victim;
-	local float damageScale, dist;
+	local float DamageScale, dist;
 	local float DamageDiffraction;
 	local float MomentumScale;
 	local vector MomentumDelta, MomentumDir;
@@ -60,12 +60,14 @@ function EnhancedHurtRadius(
 		dir = Victim.Location - HitLocation;
 		dist = FMax(1,VSize(dir));
 		dir = dir / dist; 
-		damageScale = 1 - FMax(0, (dist - Victim.CollisionRadius) / DamageRadius);
-		Victim.TakeDamage(
-			damageScale * DamageAmount,
+		DamageScale = 1 - FMax(0, (dist - Victim.CollisionRadius) / DamageRadius);
+		TakeDamageX(
+		    Source,
+		    Victim,
+			DamageScale * DamageAmount,
 			Instigator, 
 			Victim.Location - 0.5 * (Victim.CollisionHeight + Victim.CollisionRadius) * dir,
-			(damageScale * Momentum * dir),
+			(DamageScale * Momentum * dir),
 			DamageName
 		);
 	}
@@ -79,7 +81,7 @@ function EnhancedHurtRadius(
 			dir = Victim.Location - HitLocation;
 			dist = FMax(1,VSize(dir));
 			dir = dir/dist; 
-			damageScale = 1 - FMax(0,(dist - Victim.CollisionRadius)/DamageRadius);
+			DamageScale = 1 - FMax(0,(dist - Victim.CollisionRadius)/DamageRadius);
 		} else {
 			Delta = Victim.Location - HitLocation;
 			DeltaXY = Delta * vect(1.0, 1.0, 0.0);
@@ -149,17 +151,19 @@ function EnhancedHurtRadius(
 			if (bIsRazor2Alt)
 				MomentumDir.Z = FMin(0.45, MomentumDir.Z);
 
-			damageScale = FMin(1.0 - dist/DamageRadius, 1.0); // apply upper bound to damage
-			damageScale *= (1.0 - DamageDiffraction);
+			DamageScale = FMin(1.0 - dist/DamageRadius, 1.0); // apply upper bound to damage
+			DamageScale *= (1.0 - DamageDiffraction);
 			MomentumScale = FClamp(1.0 - (VSize(MomentumDelta) - Victim.CollisionRadius)/DamageRadius, 0.0, 1.0);
 			MomentumScale *= (1.0 - DamageDiffraction);
 		}
 		
-		if (damageScale <= 0.0)
+		if (DamageScale <= 0.0)
 			continue;
 
-		Victim.TakeDamage(
-			damageScale * DamageAmount,
+		TakeDamageX(
+		    Source,
+		    Victim,
+			DamageScale * DamageAmount,
 			Source.Instigator,
 			Victim.Location - 0.5 * (Victim.CollisionRadius + Victim.CollisionHeight) * dir,
 			(MomentumScale * Momentum * MomentumDir),
@@ -170,6 +174,100 @@ function EnhancedHurtRadius(
 	CollChecker.SetCollision(false, false, false);
 
 	Source.bHurtEntry = false;
+}
+
+// Replaces Victims.TakeDamage with TakeDamageX.
+function HurtRadiusX(Actor Damager, float DamageAmount, float DamageRadius, name DamageName, float Momentum, vector HitLocation) {
+	local Actor Victims;
+	local float DamageScale, Dist;
+	local vector Dir;
+
+	if (Damager.bHurtEntry)
+		return;
+
+	Damager.bHurtEntry = true;
+	ForEach VisibleCollidingActors(class 'Actor', Victims, DamageRadius, HitLocation,, true) {
+		if (Victims != Damager) {
+			Dir = Victims.Location - HitLocation;
+			Dist = FMax(1, VSize(Dir));
+			Dir = Dir / Dist;
+			DamageScale = 1 - FMax(0, (Dist - Victims.CollisionRadius) / DamageRadius);
+			TakeDamageX (
+				Damager,
+				Victims,
+				DamageScale * DamageAmount,
+				Damager.Instigator,
+				Victims.Location - 0.5 * (Victims.CollisionHeight + Victims.CollisionRadius) * Dir,
+				(DamageScale * Momentum * Dir),
+				DamageName
+			);
+		}
+	}
+
+	Damager.bHurtEntry = false;
+}
+
+function TakeDamageX(
+    Actor Damager,
+    Actor Damaged,
+    int Damage,
+    Pawn InstigatedBy,
+    vector HitLocation,
+    vector Momentum,
+    name DamageType
+) {
+    local bbPlayer bbPlayer;
+
+    if (Role < ROLE_Authority) {
+        Log(Self@"client damage type"@DamageType@"by"@InstigatedBy);
+        return;
+    }
+
+    bbPlayer = bbPlayer(Damaged);
+    if (bbPlayer != None)
+        bbPlayer.DamagedByWeapon = GetWeaponClassFromActor(Damager);
+
+    Damaged.TakeDamage(Damage, InstigatedBy, HitLocation, Momentum, DamageType);
+    if (bbPlayer != None)
+        bbPlayer.DamagedByWeapon = None;
+}
+
+static function class<Weapon> GetWeaponClassFromActor(Actor Damager) {
+    local class<Weapon> WeaponClass;
+
+    if (Damager == None)
+        return None;
+
+    if (Damager.IsA('ImpactHammer'))
+        WeaponClass = class'ST_ImpactHammer';
+    else if (Damager.IsA('Enforcer'))
+        WeaponClass = class'ST_Enforcer';
+    else if (Damager.IsA('UT_BioGel'))
+        WeaponClass = class'ST_UT_BioRifle';
+    else if (Damager.IsA('SuperShockRifle'))
+        WeaponClass = class'ST_SuperShockRifle';
+    else if (Damager.IsA('ShockRifle') || Damager.IsA('ShockProj'))
+        WeaponClass = class'ST_ShockRifle';
+    else if (Damager.IsA('PBolt') || Damager.IsA('PlasmaSphere'))
+        WeaponClass = class'ST_PulseGun';
+    else if (Damager.IsA('Razor2'))
+        WeaponClass = class'ST_Ripper';
+    else if (Damager.IsA('Minigun2'))
+        WeaponClass = class'ST_MiniGun2';
+    else if (Damager.IsA('UTChunk') || Damager.IsA('FlakSlug'))
+        WeaponClass = class'ST_UT_FlakCannon';
+    else if (Damager.IsA('RocketMK2') || Damager.IsA('UT_Grenade'))
+        WeaponClass = class'ST_UT_EightBall';
+    else if (Damager.IsA('SniperRifle'))
+        WeaponClass = class'ST_SniperRifle';
+    else if (Damager.IsA('WarShell') || Damager.IsA('ShockWave'))
+        WeaponClass = class'ST_WarheadLauncher';
+    else if (Weapon(Damager) != None)
+        WeaponClass = Weapon(Damager).Class;
+    else
+        WeaponClass = None;
+
+    return WeaponClass;
 }
 
 final simulated function float GetPawnDuckFraction(Pawn P) {

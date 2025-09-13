@@ -204,12 +204,15 @@ function ProcessTouch (Actor Other, vector HitLocation)
 		speed = VSize(Velocity);
 		if (speed > 200) {
 			if (Role == ROLE_Authority) {
-				Other.TakeDamage(
+				WImp.TakeDamageX(
+				    Self,
+				    Other,
 					CalcDamage(),
 					instigator,
 					HitLocation,
 					Chunkie.WImp.WeaponSettings.FlakChunkMomentum * (MomentumTransfer * Velocity/speed),
-					MyDamageType);
+					MyDamageType
+                );
 			}
 			if (FRand() < 0.5)
 				PlaySound(Sound 'ChunkHit',, 4.0,,200);

@@ -30,19 +30,22 @@ function BlowUp(vector HitLocation)
 {
 	if (WImp.WeaponSettings.bEnableEnhancedSplashRockets) {
 		WImp.EnhancedHurtRadius(
-			self,
+			Self,
 			WImp.WeaponSettings.GrenadeDamage,
 			WImp.WeaponSettings.GrenadeHurtRadius,
 			MyDamageType,
 			WImp.WeaponSettings.GrenadeMomentum * MomentumTransfer,
-			HitLocation);
+			HitLocation
+        );
 	} else {
-		HurtRadius(
+		WImp.HurtRadiusX(
+		    Self,
 			WImp.WeaponSettings.GrenadeDamage,
 			WImp.WeaponSettings.GrenadeHurtRadius,
 			MyDamageType,
 			WImp.WeaponSettings.GrenadeMomentum * MomentumTransfer,
-			HitLocation);
+			HitLocation
+        );
 	}
 	MakeNoise(1.0);
 }

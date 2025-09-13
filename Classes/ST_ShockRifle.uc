@@ -341,12 +341,15 @@ function ProcessTraceHit(Actor Other, Vector HitLocation, Vector HitNormal, Vect
 
 	if ((Other != self) && (Other != Owner) && (Other != None)) 
 	{
-		Other.TakeDamage(
+		WImp.TakeDamageX(
+		    Self,
+		    Other,
 			WImp.WeaponSettings.ShockBeamDamage,
 			PawnOwner,
 			HitLocation,
 			WImp.WeaponSettings.ShockBeamMomentum*60000.0*X,
-			MyDamageType);
+			MyDamageType
+        );
 	}
 }
 

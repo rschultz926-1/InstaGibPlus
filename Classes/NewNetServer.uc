@@ -24,7 +24,7 @@ function Mutator GetAceMut()
 function SpawnUTPure()
 {
 	local UTPure UTP;
-	
+
 	foreach AllActors(class'UTPure',UTP)
 		return;
 

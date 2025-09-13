@@ -382,6 +382,7 @@ var bool bEnableDamageDebugMode;
 var bool bEnableDamageDebugConsoleMessages;
 
 var NavigationPoint LastStartSpot2, LastStartSpot3;
+var class<Weapon> DamagedByWeapon;
 
 replication
 {
@@ -6124,46 +6125,45 @@ function bool Gibbed(name damageType)
 	return false;
 }
 
-function Died(pawn Killer, name damageType, vector HitLocation)
+function Died(Pawn Killer, name DamageType, vector HitLocation)
 {
-	local pawn OtherPawn;
-	local actor A;
+	local Pawn OtherPawn;
+	local Actor A;
 
 	// mutator hook to prevent deaths
 	// WARNING - don't prevent bot suicides - they suicide when really needed
-	if ( Level.Game.BaseMutator.PreventDeath(self, Killer, damageType, HitLocation) )
-	{
+	if (Level.Game.BaseMutator.PreventDeath(Self, Killer, DamageType, HitLocation)) {
 		Health = max(Health, 1); //mutator should set this higher
 		return;
 	}
-	if ( bDeleteMe )
+	if (bDeleteMe)
 		return; //already destroyed
 	StopZoom();
 	Health = Min(0, Health);
 
-	for ( OtherPawn=Level.PawnList; OtherPawn!=None; OtherPawn=OtherPawn.nextPawn )
-		OtherPawn.Killed(Killer, self, damageType);
-	if ( CarriedDecoration != None )
+	for (OtherPawn = Level.PawnList; OtherPawn != None; OtherPawn = OtherPawn.NextPawn)
+		OtherPawn.Killed(Killer, Self, DamageType);
+	if (CarriedDecoration != None)
 		DropDecoration();
-	level.game.Killed(Killer, self, damageType);
-	if( Event != '' )
-		foreach AllActors( class 'Actor', A, Event )
-			A.Trigger( Self, Killer );
+	Level.Game.Killed(Killer, self, damageType);
+	if (Event != '')
+		ForEach AllActors(class 'Actor', A, Event)
+			A.Trigger(Self, Killer);
 	if (Weapon.IsA('TournamentWeapon'))
 		TournamentWeapon(Weapon).bCanClientFire = false;
 	Velocity.Z *= 1.3;
 	if (Gibbed(DamageType)) {
 		SpawnGibbedCarcass();
-		if ( bIsPlayer )
+		if (bIsPlayer)
 			HidePlayer();
 		else
 			Destroy();
 	}
 	PlayDying(DamageType, HitLocation);
-	if ( Level.Game.bGameEnded )
+	if (Level.Game.bGameEnded)
 		return;
 
-	if ( RemoteRole == ROLE_AutonomousProxy )
+	if (RemoteRole == ROLE_AutonomousProxy)
 		ClientDying(DamageType, HitLocation);
 	LastKiller = Killer;
 	GotoState('Dying');

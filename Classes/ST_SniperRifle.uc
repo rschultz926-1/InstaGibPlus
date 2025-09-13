@@ -7,6 +7,7 @@
 class ST_SniperRifle extends SniperRifle;
 
 var IGPlus_WeaponImplementation WImp;
+var WeaponSettingsRepl WSettings;
 
 enum EZoomState {
 	ZS_None,
@@ -16,11 +17,10 @@ enum EZoomState {
 };
 var EZoomState ZoomState;
 
-var WeaponSettingsRepl WSettings;
-
 // Variables for client-side animations
 var Rotator GV;
 var float yMod; // For handedness calculations
+var string HeadshotMessage;
 
 simulated final function WeaponSettingsRepl FindWeaponSettings() {
 	local WeaponSettingsRepl S;
@@ -215,12 +215,15 @@ function ProcessTraceHit(Actor Other, Vector HitLocation, Vector HitNormal, Vect
 			(instigator.IsA('PlayerPawn') || (instigator.IsA('Bot') && !Bot(Instigator).bNovice))
 		) {
 			Other.PlaySound(Sound 'ChunkHit',, 4.0,,100);
-			Other.TakeDamage(
+			WImp.TakeDamageX(
+			    Self,
+			    Other,
 				WImp.WeaponSettings.SniperHeadshotDamage,
 				PawnOwner,
 				HitLocation,
 				WImp.WeaponSettings.SniperHeadshotMomentum * 35000 * X,
-				AltDamageType);
+				AltDamageType
+            );
 		} else {
 			// Regular hit handling
 			if (Other.bIsPawn) {
@@ -235,12 +238,15 @@ function ProcessTraceHit(Actor Other, Vector HitLocation, Vector HitNormal, Vect
 					Spawn(class'UT_SpriteSmokePuff',,,HitLocation+HitNormal*9);
 			}
 
-			Other.TakeDamage(
+			WImp.TakeDamageX(
+			    Self,
+			    Other,
 				WImp.WeaponSettings.SniperDamage,
 				PawnOwner,
 				HitLocation,
 				Momentum,
-				MyDamageType);
+				MyDamageType
+            );
 		}
 	}
 }
@@ -467,4 +473,6 @@ state ClientActive
 }
 
 defaultproperties {
+    DeathMessage="%k put a sniper round through %o."
+    HeadshotMessage="%k put a bullet through %o's head."
 }

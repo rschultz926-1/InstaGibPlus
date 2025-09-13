@@ -36,6 +36,25 @@ final function InitWeaponSettings(string DefaultSectionName) {
 	WSettingsRepl.InitFromWeaponSettings(WeaponSettings);
 }
 
+function TakeDamageX(
+    Actor Damager,
+    Actor Damaged,
+    int Damage,
+    Pawn InstigatedBy,
+    vector HitLocation,
+    vector Momentum,
+    name DamageType
+);
+
+function HurtRadiusX(
+    Actor Damager,
+    float DamageAmount,
+    float DamageRadius,
+    name DamageName,
+    float Momentum,
+    vector HitLocation
+);
+
 function EnhancedHurtRadius(
 	Actor  Source,
 	float  DamageAmount,

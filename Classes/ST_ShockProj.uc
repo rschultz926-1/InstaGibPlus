@@ -99,19 +99,22 @@ simulated event Tick(float Delta) {
 function SuperExplosion() {
 	if (WImp.WeaponSettings.bEnableEnhancedSplashShockCombo) {
 		WImp.EnhancedHurtRadius(
-			self,
+			Self,
 			WImp.WeaponSettings.ShockComboDamage,
 			WImp.WeaponSettings.ShockComboHurtRadius,
 			MyDamageType,
 			WImp.WeaponSettings.ShockComboMomentum * MomentumTransfer * 2,
-			Location);
+			Location
+        );
 	} else {
-		HurtRadius(
+		WImp.HurtRadiusX(
+		    Self,
 			WImp.WeaponSettings.ShockComboDamage,
 			WImp.WeaponSettings.ShockComboHurtRadius,
 			MyDamageType,
 			WImp.WeaponSettings.ShockComboMomentum * MomentumTransfer * 2,
-			Location);
+			Location
+        );
 	}
 	
 	Spawn(Class'ut_ComboRing',,'',Location, Instigator.ViewRotation);
@@ -124,19 +127,22 @@ function Explode(vector HitLocation,vector HitNormal) {
 	PlaySound(ImpactSound, SLOT_Misc, 0.5,,, 0.5+FRand());
 	if (WImp.WeaponSettings.bEnableEnhancedSplashShockProjectile) {
 		WImp.EnhancedHurtRadius(
-			self,
+			Self,
 			WImp.WeaponSettings.ShockProjectileDamage,
 			WImp.WeaponSettings.ShockProjectileHurtRadius,
 			MyDamageType,
 			WImp.WeaponSettings.ShockProjectileMomentum * MomentumTransfer,
-			Location);
+			Location
+        );
 	} else {
-		HurtRadius(
+		WImp.HurtRadiusX(
+		    Self,
 			WImp.WeaponSettings.ShockProjectileDamage,
 			WImp.WeaponSettings.ShockProjectileHurtRadius,
 			MyDamageType,
 			WImp.WeaponSettings.ShockProjectileMomentum * MomentumTransfer,
-			Location);
+			Location
+        );
 	}
 	if (WImp.WeaponSettings.ShockProjectileDamage > 60)
 		Spawn(class'ut_RingExplosion3',,, HitLocation+HitNormal*8,rotator(HitNormal));

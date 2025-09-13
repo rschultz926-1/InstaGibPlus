@@ -71,8 +71,9 @@ simulated function Timer()
 				Pawn(Victims).AddVelocity(dir * (MoScale + 20));
 			else
 				Victims.Velocity = Victims.Velocity + dir * (MoScale + 20);
-			Victims.TakeDamage
-			(
+			WImp.TakeDamageX(
+			    Self,
+			    Victims,
 				MoScale,
 				Instigator, 
 				Victims.Location - 0.5 * (Victims.CollisionHeight + Victims.CollisionRadius) * dir,

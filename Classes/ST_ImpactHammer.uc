@@ -139,7 +139,9 @@ function ProcessTraceHit(Actor Other, Vector HitLocation, Vector HitNormal, Vect
 		ChargeSize = FMax(ChargeSize, 1.0);
 		if ( VSize(HitLocation - Owner.Location) < 80 )
 			Spawn(class'ImpactMark',,, HitLocation+HitNormal, Rotator(HitNormal));
-		Owner.TakeDamage(
+		WImp.TakeDamageX(
+		    Self,
+		    Owner,
 			WImp.WeaponSettings.HammerSelfDamage,
 			PawnOwner,
 			HitLocation,
@@ -169,7 +171,9 @@ function ProcessTraceHit(Actor Other, Vector HitLocation, Vector HitNormal, Vect
 		if (Other.bIsPawn)
 			Momentum *= WImp.WeaponSettings.HammerMomentum;
 
-		Other.TakeDamage(
+		WImp.TakeDamageX(
+		    Self,
+		    Other,
 			WImp.WeaponSettings.HammerDamage * ChargeSize,
 			PawnOwner,
 			HitLocation,
@@ -227,7 +231,9 @@ function ProcessAltTraceHit(Actor Other, Vector HitLocation, Vector HitNormal, V
 	scale = VSize(realLoc - HitLocation)/180;
 	if ( (Other == Level) || Other.IsA('Mover') )
 	{
-		Owner.TakeDamage(
+		WImp.TakeDamageX(
+		    Self,
+		    Owner,
 			WImp.WeaponSettings.HammerAltSelfDamage * scale,
 			Pawn(Owner),
 			HitLocation,
@@ -241,7 +247,9 @@ function ProcessAltTraceHit(Actor Other, Vector HitLocation, Vector HitNormal, V
 		if (Other.bIsPawn)
 			Momentum *= WImp.WeaponSettings.HammerAltMomentum;
 
-		Other.TakeDamage(
+		WImp.TakeDamageX(
+		    Self,
+		    Other,
 			WImp.WeaponSettings.HammerAltDamage * scale,
 			Pawn(Owner),
 			HitLocation,

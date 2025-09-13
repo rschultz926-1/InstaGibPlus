@@ -8,6 +8,7 @@ static function string GetString(
     optional PlayerReplicationInfo RelatedPRI_2,
     optional Object OptionalObject
 ) {
+    local string DeathMessage;
     local class<TournamentGameInfo> TGI;
 
     if (RelatedPRI_1 != none && RelatedPRI_1.Level.Game != none)
@@ -18,18 +19,11 @@ static function string GetString(
     switch (Switch)
     {
         case 0:
-            if (RelatedPRI_1 == None)
+            if (RelatedPRI_1 == None || RelatedPRI_1.PlayerName == "" ||
+                RelatedPRI_2 == None || RelatedPRI_2.PlayerName == "" ||
+                class<Weapon>(OptionalObject) == None)
                 return "";
-            if (RelatedPRI_1.PlayerName == "")
-                return "";
-            if (RelatedPRI_2 == None)
-                return "";
-            if (RelatedPRI_2.PlayerName == "")
-                return "";
-            if (Class<Weapon>(OptionalObject) == None)
-            {
-                return "";
-            }
+
             return class'GameInfo'.Static.ParseKillMessage(
                 RelatedPRI_1.PlayerName,
                 RelatedPRI_2.PlayerName,
@@ -85,6 +79,24 @@ static function string GetString(
                 RelatedPRI_2.PlayerName,
                 class'Translocator'.Default.ItemName,
                 class'Translocator'.Default.DeathMessage
+            );
+            break;
+        case 9: // Headshot
+            if (RelatedPRI_1 == None || RelatedPRI_1.PlayerName == "" ||
+                RelatedPRI_2 == None || RelatedPRI_2.PlayerName == "" ||
+                class<Weapon>(OptionalObject) == None)
+                return "";
+
+            DeathMessage = class<Weapon>(OptionalObject).Default.DeathMessage;
+            if (OptionalObject == class'ST_SniperRifle')
+                DeathMessage = class<ST_SniperRifle>(OptionalObject).Default.HeadshotMessage;
+            else if (OptionalObject == class'ST_Ripper')
+                DeathMessage = class<ST_Ripper>(OptionalObject).Default.HeadshotMessage;
+            return class'GameInfo'.Static.ParseKillMessage (
+                RelatedPRI_1.PlayerName,
+                RelatedPRI_2.PlayerName,
+                class<Weapon>(OptionalObject).Default.ItemName,
+                DeathMessage
             );
             break;
     }

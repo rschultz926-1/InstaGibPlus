@@ -29,10 +29,12 @@ simulated final function WeaponSettingsRepl GetWeaponSettings() {
 
 function PostBeginPlay()
 {
-	Super.PostBeginPlay();
+	if (Role == ROLE_Authority) {
+        ForEach AllActors(class'IGPlus_WeaponImplementation', WImp)
+		    break;
+    }
 
-	ForEach AllActors(class'IGPlus_WeaponImplementation', WImp)
-		break;		// Find master :D
+	Super.PostBeginPlay();
 }
 
 function TraceFire(float Accuracy) {
@@ -115,26 +117,28 @@ function ProcessTraceHit(Actor Other, Vector HitLocation, Vector HitNormal, Vect
 		else
 			Damage = WImp.WeaponSettings.EnforcerDamageDouble;
 
-		Other.TakeDamage(
+		WImp.TakeDamageX(
+		    Self,
+		    Other,
 			Damage,
 			PawnOwner,
 			HitLocation,
 			Momentum,
 			MyDamageType
 		);
-		if ( !Other.bIsPawn && !Other.IsA('Carcass') )
-			spawn(class'UT_SpriteSmokePuff',,,HitLocation+HitNormal*9);
+		if (!Other.bIsPawn && !Other.IsA('Carcass'))
+			Spawn(class'UT_SpriteSmokePuff',,, HitLocation+HitNormal*9);
 		else
-			Other.PlaySound(Sound 'ChunkHit',, 4.0,,100);
+			Other.PlaySound(Sound 'ChunkHit',, 4.0,, 100);
 	}
 }
 
 function bool HandlePickupQuery( inventory Item )
 {
 	if (GetWeaponSettings().EnforcerAllowDouble) {
-		return super.HandlePickupQuery(Item);
+		return Super.HandlePickupQuery(Item);
 	} else {
-		return super(TournamentWeapon).HandlePickupQuery(Item);
+		return Super(TournamentWeapon).HandlePickupQuery(Item);
 	}
 }
 

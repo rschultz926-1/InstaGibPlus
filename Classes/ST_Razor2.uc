@@ -105,7 +105,9 @@ auto state Flying
 					if (NumWallHits > 0)
 						DamageToApply = DamageToApply * WImp.WeaponSettings.RipperHeadShotDamageWallMultiplier;
 
-					Other.TakeDamage(
+					WImp.TakeDamageX(
+					    Self,
+					    Other,
 						DamageToApply,
 						Instigator,
 						HitLocation,
@@ -118,7 +120,9 @@ auto state Flying
 					if (NumWallHits > 0)
 						DamageToApply = DamageToApply * WImp.WeaponSettings.RipperPrimaryDamageWallMultiplier;
 
-					Other.TakeDamage(
+					WImp.TakeDamageX(
+					    Self,
+					    Other,
 						DamageToApply,
 						Instigator,
 						HitLocation,

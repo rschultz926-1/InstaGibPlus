@@ -58,7 +58,7 @@ singular function TakeDamage( int NDamage, Pawn instigatedBy, Vector hitlocation
 	{
 		PlaySound(Sound'Expl03',,6.0);
 		spawn(class'WarExplosion',,,Location);
-		HurtRadius(Damage,350.0, MyDamageType, MomentumTransfer, HitLocation );
+		WImp.HurtRadiusX(Self, Damage, 350, MyDamageType, MomentumTransfer, HitLocation);
 		RemoteRole = ROLE_SimulatedProxy;	 		 		
  		Destroy();
 	}
@@ -71,7 +71,7 @@ auto state Flying
 	{
 		if ( Role < ROLE_Authority )
 			return;
-		HurtRadius(Damage,300.0, MyDamageType, MomentumTransfer, HitLocation );
+		WImp.HurtRadiusX(Self, Damage, 300, MyDamageType, MomentumTransfer, HitLocation);
  		Spawn(class'ST_ShockWave',,,HitLocation+ HitNormal*16);	
 		RemoteRole = ROLE_SimulatedProxy;	 		 		
  		Destroy();

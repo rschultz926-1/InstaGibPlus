@@ -140,12 +140,15 @@ simulated function ProcessTouch (Actor Other, vector HitLocation)
 		
 		if (Role == ROLE_Authority)
 		{
-			Other.TakeDamage(
+			WImp.TakeDamageX(
+			    Self,
+			    Other,
 				WImp.WeaponSettings.PulseSphereDamage,
 				instigator,
 				HitLocation,
 				WImp.WeaponSettings.PulseSphereMomentum * MomentumTransfer * Vector(Rotation),
-				MyDamageType);
+				MyDamageType
+            );
 		}
 		Explode(HitLocation, vect(0,0,1));
 	}

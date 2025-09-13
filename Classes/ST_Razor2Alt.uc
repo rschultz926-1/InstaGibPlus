@@ -90,7 +90,9 @@ auto state Flying
 
 		if ( Other != Instigator ) 
 		{
-			Other.TakeDamage(
+			WImp.TakeDamageX(
+			    Self,
+			    Other,
 				WImp.WeaponSettings.RipperSecondaryDamage,
 				instigator,
 				HitLocation,
@@ -155,7 +157,9 @@ auto state Flying
 					dir = dir/dist;
 					dir.Z = FMin(0.45, dir.Z); 
 					damageScale = 1 - FMax(0,(dist - Victims.CollisionRadius)/WImp.WeaponSettings.RipperSecondaryHurtRadius);
-					Victims.TakeDamage (
+					WImp.TakeDamageX (
+					    Self,
+					    Victims,
 						damageScale * WImp.WeaponSettings.RipperSecondaryDamage,
 						Instigator, 
 						Victims.Location - 0.5 * (Victims.CollisionHeight + Victims.CollisionRadius) * dir,

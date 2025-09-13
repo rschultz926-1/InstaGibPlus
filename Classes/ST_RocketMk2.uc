@@ -46,19 +46,22 @@ auto state Flying
 	{
 		if (WImp.WeaponSettings.bEnableEnhancedSplashRockets) {
 			WImp.EnhancedHurtRadius(
-				self,
+				Self,
 				WImp.WeaponSettings.RocketDamage,
 				WImp.WeaponSettings.RocketHurtRadius,
 				MyDamageType,
 				WImp.WeaponSettings.RocketMomentum * MomentumTransfer,
-				HitLocation);
+				HitLocation
+            );
 		} else {
-			HurtRadius(
+			WImp.HurtRadiusX(
+			    Self,
 				WImp.WeaponSettings.RocketDamage,
 				WImp.WeaponSettings.RocketHurtRadius,
 				MyDamageType,
 				WImp.WeaponSettings.RocketMomentum * MomentumTransfer,
-				HitLocation);
+				HitLocation
+            );
 		}
 
 		MakeNoise(1.0);

@@ -27,20 +27,18 @@ simulated final function WeaponSettingsRepl GetWeaponSettings() {
 
 function PostBeginPlay()
 {
-	Super.PostBeginPlay();
-	
-	if (Role == ROLE_Authority)
-	{
-		ForEach AllActors(Class'IGPlus_WeaponImplementation', WImp)
+	if (Role == ROLE_Authority) {
+	    ForEach AllActors(Class'IGPlus_WeaponImplementation', WImp)
 			break;
 		
 		// Add null check before accessing WImp properties
-		if (WImp != None && WImp.WeaponSettings != None)
-		{
+		if (WImp != None && WImp.WeaponSettings != None) {
 			Damage = WImp.WeaponSettings.BioDamage;
 			MomentumTransfer = default.MomentumTransfer * WImp.WeaponSettings.BioMomentum;
 		}
 	}
+
+    Super.PostBeginPlay();
 }
 
 simulated function PostNetBeginPlay()
@@ -107,21 +105,25 @@ function Timer()
 	if (WImp != None && WImp.WeaponSettings != None) {
 		if (WImp.WeaponSettings.bEnableEnhancedSplashBio) {
 			WImp.EnhancedHurtRadius(
-				self,
-			Damage * DrawScale,
-			FMin(WImp.WeaponSettings.BioHurtRadiusMax, DrawScale * WImp.WeaponSettings.BioHurtRadiusBase),
-			MyDamageType,
-			MomentumTransfer * DrawScale,
-			Location);
+                Self,
+                Damage * DrawScale,
+                FMin(WImp.WeaponSettings.BioHurtRadiusMax, DrawScale * WImp.WeaponSettings.BioHurtRadiusBase),
+                MyDamageType,
+                MomentumTransfer * DrawScale,
+                Location
+			);
 		} else {
-			HurtRadius(
+			WImp.HurtRadiusX(
+			    Self,
 				Damage * DrawScale,
 				FMin(WImp.WeaponSettings.BioHurtRadiusMax, DrawScale * WImp.WeaponSettings.BioHurtRadiusBase),
 				MyDamageType,
 				MomentumTransfer * DrawScale,
-				Location);
+				Location
+            );
 		}
 	}
+
 	Destroy();	
 }
 

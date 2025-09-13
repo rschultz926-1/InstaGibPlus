@@ -138,19 +138,21 @@ function NewExplode(vector HitLocation, vector HitNormal)
 
 	if (WImp.WeaponSettings.bEnableEnhancedSplashFlakSlug) {
 		WImp.EnhancedHurtRadius(
-			self,
+			Self,
 			WImp.WeaponSettings.FlakSlugDamage,
 			WImp.WeaponSettings.FlakSlugHurtRadius,
 			'FlakDeath',
 			WImp.WeaponSettings.FlakSlugMomentum * MomentumTransfer,
 			HitLocation);
 	} else {
-		HurtRadius(
+		WImp.HurtRadiusX(
+		    Self,
 			WImp.WeaponSettings.FlakSlugDamage,
 			WImp.WeaponSettings.FlakSlugHurtRadius,
 			'FlakDeath',
 			WImp.WeaponSettings.FlakSlugMomentum * MomentumTransfer,
-			HitLocation);
+			HitLocation
+        );
 	}
 	start = Location + 10 * HitNormal;
  	Spawn( class'ut_FlameExplosion',,,Start);

@@ -229,12 +229,15 @@ simulated function TraceBeam(vector Origin, vector X, float DeltaTime)
 					Momentum = vect(0,0,0);
 				else
 					Momentum = MomentumTransfer * X * AccumulatedDamage;
-				HitActor.TakeDamage(
+				WImp.TakeDamageX(
+				    Self,
+				    HitActor,
 					CalcDamage(WImp.WeaponSettings.PulseBoltDPS * AccumulatedDamage),
 					instigator,
 					HitLocation,
 					WImp.WeaponSettings.PulseBoltMomentum * Momentum,
-					MyDamageType);
+					MyDamageType
+                );
 				AccumulatedDamage = 0;
 			}
 			else if ( DamagedActor != HitActor )
@@ -243,12 +246,15 @@ simulated function TraceBeam(vector Origin, vector X, float DeltaTime)
 					Momentum = vect(0,0,0);
 				else
 					Momentum = MomentumTransfer * X * AccumulatedDamage;
-				DamagedActor.TakeDamage(
+				WImp.TakeDamageX(
+				    Self,
+				    DamagedActor,
 					CalcDamage(WImp.WeaponSettings.PulseBoltDPS * AccumulatedDamage),
 					instigator,
 					HitLocation,
 					WImp.WeaponSettings.PulseBoltMomentum * Momentum,
-					MyDamageType);
+					MyDamageType
+                );
 				AccumulatedDamage = 0;
 			}
 			LastHitTime = Level.TimeSeconds;
@@ -262,12 +268,15 @@ simulated function TraceBeam(vector Origin, vector X, float DeltaTime)
 					Momentum = vect(0,0,0);
 				else
 					Momentum = MomentumTransfer * X * AccumulatedDamage;
-				DamagedActor.TakeDamage(
+				WImp.TakeDamageX(
+				    Self,
+				    DamagedActor,
 					CalcDamage(WImp.WeaponSettings.PulseBoltDPS * AccumulatedDamage),
 					instigator,
 					HitLocation,
 					WImp.WeaponSettings.PulseBoltMomentum * Momentum,
-					MyDamageType);
+					MyDamageType
+                );
 				AccumulatedDamage = 0;
 			}
 		}
@@ -304,12 +313,15 @@ simulated function TraceBeam(vector Origin, vector X, float DeltaTime)
 			else
 				Momentum = MomentumTransfer * X * AccumulatedDamage;
 
-			DamagedActor.TakeDamage(
+			WImp.TakeDamageX(
+			    Self,
+			    DamagedActor,
 				CalcDamage(WImp.WeaponSettings.PulseBoltDPS * AccumulatedDamage),
 				instigator,
 				DamagedActor.Location - X * 1.2 * DamagedActor.CollisionRadius,
 				WImp.WeaponSettings.PulseBoltMomentum * Momentum,
-				MyDamageType);
+				MyDamageType
+            );
 			AccumulatedDamage = 0;
 			DamagedActor = None;
 		}

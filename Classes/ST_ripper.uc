@@ -7,11 +7,11 @@
 class ST_ripper extends ripper;
 
 var IGPlus_WeaponImplementation WImp;
-
 var WeaponSettingsRepl WSettings;
 
 var ST_Razor2 LocalRazor2Dummy;
 var ST_Razor2Alt LocalRazor2AltDummy;
+var string HeadshotMessage;
 
 simulated final function WeaponSettingsRepl FindWeaponSettings() {
 	local WeaponSettingsRepl S;
@@ -220,4 +220,5 @@ simulated function TweenDown() {
 defaultproperties {
 	ProjectileClass=Class'ST_Razor2'
 	AltProjectileClass=Class'ST_Razor2Alt'
+	HeadshotMessage="%k sliced off %o's head with a razor."
 }
